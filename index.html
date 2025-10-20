@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Streaming Online - Teste Grátis</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Canvas de pontos brancos sobre o fundo existente */
+    canvas#stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Área invisível para armazenar dados do formulário */
+    #dataStorage {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas dos pontos brancos -->
+  <canvas id="stars"></canvas>
+
+  <div class="overlay"></div>
+
+  <main>
+    <h1 class="headline">🎥 Streaming ilimitado — Teste Grátis, sem fidelidade!</h1>
+
+    <div class="features">
+      <p>✅ Teste grátis sem compromisso</p>
+      <p>💥 Canais de esportes e jogos ao vivo</p>
+      <p>🎬 Filmes, séries e conteúdo ilimitado</p>
+      <p>🔒 Sem contratos e sem fidelidade</p>
+    </div>
+
+    <form id="leadForm">
+      <input type="text" id="name" name="name" placeholder="Seu nome" required />
+      <input type="tel" id="contact" name="contact" placeholder="WhatsApp ou telefone" required />
+
+      <label for="device">Onde deseja assistir?</label>
+      <select id="device" name="device" required>
+        <option value="">Selecione</option>
+        <option value="Smart TV">Smart TV</option>
+        <option value="Celular">Celular</option>
+        <option value="Computador">Computador</option>
+        <option value="TV Box">TV Box</option>
+      </select>
+
+      <button type="submit">Liberar Teste Grátis</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 Streaming Online — Todos os direitos reservados | Desenvolvido por Rogério Reis</p>
+  </footer>
+
+  <!-- Área de armazenamento invisível -->
+  <div id="dataStorage"></div>
+
+  <script>
+    // === PONTOS BRANCOS EM MOVIMENTO ===
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 120; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.2,
+        sx: (Math.random() - 0.5) * 0.3,
+        sy: (Math.random() - 0.5) * 0.3
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255,255,255,0.7)";
+      stars.forEach(s => {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        s.x += s.sx;
+        s.y += s.sy;
+        if (s.x < 0 || s.x > canvas.width) s.sx *= -1;
+        if (s.y < 0 || s.y > canvas.height) s.sy *= -1;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // === ARMAZENAMENTO DE DADOS ===
+    const form = document.getElementById("leadForm");
+    const storage = document.getElementById("dataStorage");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = document.createElement("p");
+      entry.textContent =
+        `Nome: ${form.name.value} | Contato: ${form.contact.value} | Dispositivo: ${form.device.value}`;
+      storage.appendChild(entry);
+      alert("✅ Solicitação recebida! Em breve entraremos em contato.");
+      form.reset();
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: url("avatar.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  text-align: center;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+header {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+.logo {
+  width: 180px;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  flex-grow: 1;
+  padding: 20px;
+}
+
+.headline {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.features p {
+  font-size: 1.1rem;
+  margin: 8px 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+input, select {
+  width: 90%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+}
+
+button {
+  width: 90%;
+  padding: 14px;
+  background-color: #ff3d00;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #e63600;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.7);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .headline {
+    font-size: 1.4rem;
+  }
+  .features p {
+    font-size: 0.95rem;
+  }
+  form {
+    width: 95%;
+  }
+  button {
+    font-size: 1rem;
+  }
+}
